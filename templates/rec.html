@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Ai кино советчик</h1>
+    <p>Введите свое насроение,ИИ подберет вам фильм</p>
+    <form method="posr">
+        <textarea name="message" id="message"
+        rows="4 cols=50"></textarea>
+        <button type="submit">Получить рекомендации</button>
+    </form>
+    {% if recomendation %}
+    <div class="result">
+        <h3>Результат</h1>
+            <p>{{ recomendationisafe }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>

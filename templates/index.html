@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализатор настроения и рекомендации сериалов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .input-section {
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-section {
+            margin-top: 30px;
+        }
+
+        .result-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .mood-result {
+            background: #e7f3ff;
+            border-left-color: #007bff;
+        }
+
+        .ai-result {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            white-space: pre-line;
+        }
+
+        .result-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .error {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+
+        .history {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 Анализатор настроения</h1>
+            <p>Опиши свое настроение и получи рекомендацию сериала</p>
+        </div>
+
+        <div class="content">
+            <!-- Форма ввода -->
+            <div class="input-section">
+                <form method="POST">
+                    <div class="input-group">
+                        <textarea name="message" 
+                                  class="input-field" 
+                                  placeholder="Опиши свое настроение или что произошло сегодня..."
+                                  required>{{ user_text }}</textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Анализировать настроение и получить рекомендацию</button>
+                </form>
+            </div>
+
+            <!-- Блок с результатами -->
+            {% if recommendation or ai_result %}
+            <div class="result-section">
+                {% if recommendation %}
+                <div class="result-card mood-result">
+                    <h3>🎭 Твое настроение:</h3>
+                    <div class="result-text">{{ recommendation }}</div>
+                </div>
+                {% endif %}
+
+                {% if ai_result %}
+                <div class="result-card ai-result">
+                    <h3>📺 Рекомендация сериала:</h3>
+                    <div class="result-text">{{ ai_result }}</div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
